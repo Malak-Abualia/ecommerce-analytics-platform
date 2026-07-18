@@ -1,0 +1,2 @@
+[console_scripts]
+ecommerce-etl = ecommerce_analytics.cli:main

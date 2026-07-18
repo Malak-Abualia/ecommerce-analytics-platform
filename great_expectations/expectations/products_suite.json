@@ -1,0 +1,28 @@
+{
+  "expectation_suite_name": "products_suite",
+  "meta": {
+    "notes": "Data-quality gate applied to raw product catalog records before load."
+  },
+  "expectations": [
+    {
+      "expectation_type": "expect_column_to_exist",
+      "kwargs": {"column": "product_id"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": {"column": "product_id"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_unique",
+      "kwargs": {"column": "sku"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": {"column": "unit_price"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {"column": "unit_price", "min_value": 0, "max_value": 100000}
+    }
+  ]
+}

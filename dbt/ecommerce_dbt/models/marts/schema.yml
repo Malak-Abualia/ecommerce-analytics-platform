@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: One row per customer with lifetime order/revenue aggregates.
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+
+  - name: dim_products
+    description: One row per product with sales performance metrics.
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+
+  - name: fct_orders
+    description: Order line grain fact table -- the primary analytical fact.
+    columns:
+      - name: order_id
+        tests: [not_null]
+      - name: line_amount
+        tests: [not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['pending', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded']
+
+  - name: mart_daily_sales
+    description: Daily-grain sales summary powering the sample dashboard.
+    columns:
+      - name: order_day
+        tests: [unique, not_null]

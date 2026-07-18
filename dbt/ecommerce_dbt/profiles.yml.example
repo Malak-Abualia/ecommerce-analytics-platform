@@ -1,0 +1,24 @@
+# Copy to `profiles.yml` (or export DBT_PROFILES_DIR to point elsewhere).
+# Values are sourced from environment variables so the same file works
+# unmodified in local dev, CI, and containers.
+ecommerce_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | as_number }}"
+      user: "{{ env_var('POSTGRES_USER', 'ecommerce_app') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'change_me_in_prod') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'ecommerce') }}"
+      schema: staging
+      threads: 4
+    ci:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | as_number }}"
+      user: "{{ env_var('POSTGRES_USER', 'ecommerce_app') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'change_me_in_prod') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'ecommerce') }}"
+      schema: staging_ci
+      threads: 2

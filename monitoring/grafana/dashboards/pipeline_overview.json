@@ -1,0 +1,58 @@
+{
+  "title": "E-Commerce ETL Pipeline Overview",
+  "uid": "ecommerce-etl-overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-24h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Rows Loaded (rate, 5m)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        { "expr": "sum(rate(etl_rows_loaded_total[5m])) by (source)", "legendFormat": "{{source}}" }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Rows Rejected (rate, 5m)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        { "expr": "sum(rate(etl_rows_rejected_total[5m])) by (source)", "legendFormat": "{{source}}" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Data Quality Failures",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 8 },
+      "targets": [
+        { "expr": "sum(etl_data_quality_failures_total)" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Pipeline Run Duration (p95, seconds)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 16, "x": 8, "y": 8 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(etl_pipeline_run_duration_seconds_bucket[5m])) by (le, source))",
+          "legendFormat": "{{source}} p95"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Pipeline Up",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 24, "x": 0, "y": 16 },
+      "targets": [
+        { "expr": "etl_pipeline_up", "legendFormat": "{{source}}" }
+      ]
+    }
+  ]
+}
